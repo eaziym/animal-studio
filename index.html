@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Animal Studio</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d1e20'/><path d='M8 25V8l6 5h4l6-5v17z' fill='%23e8e6e1'/></svg>">
+<link rel="stylesheet" href="src/studio.css">
+</head>
+<body>
+<header id="bar">
+  <div class="who"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 26V7l6.5 5.5h5L25 7v19z"/></svg><input id="name" aria-label="The cat's name" maxlength="40" spellcheck="false"></div>
+  <div class="group">
+    <button class="icon" id="undo" title="Undo  ⌘Z"></button><button class="icon" id="redo" title="Redo  ⇧⌘Z"></button>
+    <span class="line"></span>
+    <button class="icon" id="before" title="Hold to compare with where you started  C"></button><button class="icon" id="chance" title="Random  R"></button>
+  </div>
+  <div class="group end">
+    <button id="save" class="main">Save</button>
+    <button id="photo" title="Save a picture, twice as sharp as the screen">Picture</button>
+  </div>
+</header>
+<aside id="library" aria-label="Cats"><div class="seg" id="kinds" role="group" aria-label="Which animal"></div><h2>Start from</h2><div class="tiles" id="presets"></div><h2 id="mine" hidden>Your cats</h2><div class="tiles" id="saved"></div></aside>
+<main id="stage">
+  <canvas id="view" tabindex="0" aria-label="The cat. Drag to turn him, scroll to come closer."></canvas>
+  <div id="loading"><div class="bead"></div><p>Brushing half a million hairs</p></div>
+  <div id="dock"><div class="row"><div class="seg" id="moves" role="group" aria-label="What he does"></div><button class="icon" id="pause" title="Pause  Space"></button></div><div class="row"><div class="seg" id="parts" role="group" aria-label="How close"></div><div class="seg" id="views" role="group" aria-label="From where"></div></div></div>
+  <div id="toasts" role="status"></div>
+</main>
+<aside id="inspector"><div id="tabs" role="tablist"></div><div id="panel" role="tabpanel"></div></aside>
+<script type="module" src="src/studio.js"></script>
+</body>
+</html>
