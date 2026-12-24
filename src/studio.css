@@ -27,6 +27,10 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:
 .pop{position:absolute;z-index:9;right:0;top:34px;width:286px;padding:5px;background:var(--raised);border-radius:9px;box-shadow:0 10px 34px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06)}
 .pop button{display:block;width:100%;height:auto;padding:8px 10px;background:none;text-align:left;white-space:normal}
 .pop button:hover{background:#3b3e43}.pop b{display:block;font-weight:600}.pop span{color:var(--soft);font-size:12px}.pop i{font-style:normal}
+.pop.form{padding:12px 14px 14px;background:var(--panel);display:grid;grid-template-columns:44px 1fr;align-items:center;gap:8px 10px}
+.pop.form .wide{margin:0}.pop.form .wide button{display:inline;width:auto;height:24px;padding:0 4px;text-align:center}.pop.form .wide button[aria-pressed=true]{background:#43464b}.pop.form .wide button:hover{color:var(--text)}
+.pop.form p{grid-column:1/-1;margin:2px 0 4px;color:var(--soft);font-size:12px}.pop.form a{color:var(--text)}
+.pop.form .main{grid-column:1/-1;height:30px;padding:0;background:var(--main);text-align:center}.pop.form .main:hover{background:var(--main2)}
 /* cats */
 aside{background:var(--panel);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--raised) transparent}
 #library{border-right:1px solid var(--line);padding:14px 12px}

@@ -217,7 +217,7 @@ export function stage(canvas,cat,poses){
   return {
     gl,send,ready,
     eyeOf:cam=>camera(cam,1),
-    clothNow(){const n=cat.cloth.length/11,at=new Float32Array(3*n),col=new Float32Array(3*n);for(let i=0;i<n;i++)for(let h=0;h<3;h++){at[3*i+h]=clothData[19*i+h];col[3*i+h]=clothData[19*i+6+h]}return {at,col}},
+    clothNow(){const n=cat.cloth.length/11,at=new Float32Array(3*n),nrm=new Float32Array(3*n),col=new Float32Array(3*n);for(let i=0;i<n;i++)for(let h=0;h<3;h++){at[3*i+h]=clothData[19*i+h];nrm[3*i+h]=clothData[19*i+3+h];col[3*i+h]=clothData[19*i+6+h]}return {at,nrm,col}},
     resize(ratio){const w=Math.round(canvas.clientWidth*ratio),h=Math.round(canvas.clientHeight*ratio);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}},
     draw({cam,light,fur,look,size,time,share,shadow,travel=0,walking=0,hang=0,tuck=0,brown=1,shapes=[0,0,0],alone=false}){
       for(let j=0;j<=poses.joints;j++)for(let h=0;h<3;h++)for(let c=0;c<4;c++)rows4[12*j+4*h+c]=poses.out[12*j+3*c+h]

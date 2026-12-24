@@ -25,6 +25,14 @@ export function openHound(dog){
     turn:(j,p)=>[0,1,2].map(h=>out[12*j+h]*p[0]+out[12*j+3+h]*p[1]+out[12*j+6+h]*p[2]+out[12*j+9+h]),
     feel(){},   // how he holds his head, ears, mouth and tail is part of the pose
     leave(clip,t){left={clip,out:out.slice(),low:[...low]}},
+    // Which stretch of a clip goes round, for a file that has to loop. A walk is watched to see when its feet come round.
+    span(clip){
+      const {speed,again,gallop:fast}=does[clip],tricks={paw:[sits,200],howl:[sits,270],shake:[10,210]}[clip]
+      if(tricks)return {from:(tricks[0]+tricks[1])/60,seconds:tricks[1]/60}
+      if(again)return {from:again/60,seconds:again/60}
+      if(fast){const s=Math.sqrt(gait.stride/545)/gallop.rate;return {from:s,seconds:s}}
+      return speed?{from:2}:{from:2,seconds:4}
+    },
     // t seconds into a clip, on a clock that never stops for his breath.
     pose(clip,t,bones,{now=t,mood:felt={},alone=false}={}){
       // A pose kept from another build is no place to come from.

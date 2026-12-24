@@ -10,6 +10,6 @@
 - Credit them: "Base bodies generated with Tripo".
 - We make no promise that commercial use is allowed.
 
-**Which files.** The shapes are inside the `.bin` and `.json` files in `data/`, and are seen in the pictures in `thumbs/` and `docs/`.
+**Which files.** The shapes are inside the `.bin` and `.json` files in `data/`, and are seen in the pictures in `thumbs/` and `docs/`. Every 3D model you download from the studio has one of these bodies under its fur, so the same applies to it. The credit is written into the file.
 
 If you have rights in something here and want it changed or removed, please open an issue.

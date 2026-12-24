@@ -7,6 +7,7 @@ import {catPage} from './page-cat.js'
 import {rabbitPage} from './page-rabbit.js'
 import {dogPage} from './page-dog.js'
 import {copy} from './controls.js'
+import {model,weigh,furs} from './export.js'
 // On the machine it was built on, the server marks the page, and workshop.js
 // adds a full render in Blender and the way into the game. Anywhere else this
 // page is all there is, and the browser keeps the animals.
@@ -177,9 +178,9 @@ canvas.onpointerup=canvas.onpointercancel=()=>{drag=null}
 canvas.addEventListener('wheel',e=>{e.preventDefault();goal.distance=clamp(goal.distance*Math.exp(e.deltaY*.0012),.38,4)},{passive:false})
 canvas.onkeydown=e=>{const d={ArrowLeft:[.15,0],ArrowRight:[-.15,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(d){e.preventDefault();goal.yaw+=d[0];goal.pitch=clamp(goal.pitch+d[1],-.12,1.35);loose()}}
 addEventListener('keydown',e=>{
-  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'&&e.target.type!=='text'){e.preventDefault();$(e.shiftKey?'redo':'undo').click();return}
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'&&e.target.type!=='text'){e.preventDefault();if(!making)$(e.shiftKey?'redo':'undo').click();return}
   if(e.metaKey||e.ctrlKey||e.altKey||e.target.type==='text')return
-  if(e.key==='Escape')shop?.shut();if(e.repeat)return
+  if(e.key==='Escape'){shop?.shut();unfold(false)}if(e.repeat||making)return
   const k=e.key.toLowerCase();if(k==='c')hold(true);else if(k==='r')$('chance').click();else if(k===' '&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='SUMMARY'){e.preventDefault();$('pause').click()}else if(k==='f')frame(side||'Front',part==='Body'?'Face':'Body');else if(k>='1'&&k<='5')frame(Object.keys(sides)[k-1])
 })
 addEventListener('keyup',e=>{if(e.key.toLowerCase()==='c'&&held)hold(false)})
@@ -205,6 +206,27 @@ const loop=now=>{show(now);requestAnimationFrame(loop)}
 const download=(url,name)=>{const a=make('a',{href:url,download:name});a.click()}
 const picture=()=>{sharp=2*Math.min(devicePixelRatio,2);show(performance.now());canvas.toBlob(b=>{sharp=0;const u=URL.createObjectURL(b);download(u,(look.name||'Cat')+'.png');setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Picture saved to your downloads')})}
 $('photo').onclick=picture
+// ---- a 3D file of him: export.js makes it
+const want={hairs:'Light',moves:'All moves'};let making=false
+function unfold(on){$('models').hidden=!on;$('model').setAttribute('aria-expanded',on);if(on)offer()}
+function offer(){
+  const choose=(key,label,names)=>[make('span',{textContent:label}),make('div',{className:'wide',role:'group','aria-label':label},...names.map(n=>press(make('button',{textContent:n,onclick:()=>{want[key]=n;offer()}}),want[key]===n)))]
+  const all=want.moves==='All moves',mb=weigh(A,furs[want.hairs],all),n=Object.keys(A.moves).length
+  const credit=make('p',{},'The body under the fur was generated with Tripo. ',make('a',{href:'https://github.com/eaziym/animal-studio/blob/main/MODELS.md',target:'_blank',rel:'noopener',textContent:'Read this before selling it'}),'.')
+  $('models').replaceChildren(...choose('hairs','Fur',Object.keys(furs)),...choose('moves','Moves',['All moves','This pose']),
+    make('p',{textContent:`A GLB file of about ${Math.round(mb)} MB, with ${all?`a skeleton and ${n} moves`:'nothing left to move'}. Tried in Blender and three.js. Most game engines read GLB too.`}),credit,make('button',{className:'main',textContent:'Download',onclick:solid}))
+}
+$('model').onclick=()=>unfold($('models').hidden)
+addEventListener('click',e=>{if(e.target.isConnected&&!$('solid').contains(e.target))unfold(false)},true)
+async function solid(){
+  if(making)return;making=true;unfold(false);const shut=['bar','library','inspector'],t=toast('Packing him up',{busy:true});for(const id of shut)$(id).inert=true
+  await new Promise(r=>setTimeout(r,30))
+  try{
+    quick=false;const view=show(performance.now()),b=await model(A,look,{...view,cloth:()=>scene.clothNow()},{hairs:furs[want.hairs],moves:want.moves==='All moves',tell:t.say})
+    const u=URL.createObjectURL(b);download(u,(look.name||'Animal')+'.glb');setTimeout(()=>URL.revokeObjectURL(u),20000);toast(`3D model saved to your downloads, ${Math.max(1,Math.round(b.size/1e6))} MB`)
+  }catch(e){toast('Not saved: '+e.message,{bad:true});console.error(e)}
+  for(const id of shut)$(id).inert=false;t.done();making=false
+}
 // ---- keeping cats
 function portrait(px=176,o={}){
   const {yaw,pitch,distance,what='Face'}={...A.portrait,...o},old={cam:copy(cam),clip,since,clock,p:goal.what},g=copy(goal);Object.assign(cam,{yaw,pitch,distance});clip=A.still;since=clock=0;portraying=true
@@ -236,4 +258,4 @@ $('save').onclick=async()=>{look.name=$('name').value.trim()||'Cat';$('name').va
 try{await bring('cat',home?null:q=>{words.textContent=q<1?`Fetching the cat: ${Math.floor(100*q)}%`:brushing})}catch(e){stop('The cat could not be read: '+e.message);throw e}
 wear(opened.cat.base,true);frame();Object.assign(cam,goal);tools();await scene.ready
 requestAnimationFrame(now=>{previous=now;loop(now);$('loading').classList.add('done')})
-window.studio={get cat(){return cat},get scene(){return scene},get poses(){return poses},get page(){return A},get presets(){return A.presets},get moods(){return A.moods},feel:(...a)=>A.feel(...a),cam,goal,frame,play,wear,visit,change,build,portrait,get look(){return look},show,get develop(){return shop?.develop},get order(){return shop?.order},halt(on){halted=on},at(t){since=0;clock=t}}
+window.studio={get cat(){return cat},get scene(){return scene},get poses(){return poses},get page(){return A},get presets(){return A.presets},get moods(){return A.moods},feel:(...a)=>A.feel(...a),cam,goal,frame,play,wear,visit,change,build,portrait,get look(){return look},show,get develop(){return shop?.develop},get order(){return shop?.order},model:(o={})=>{quick=false;const view=show(performance.now());return model(A,look,{...view,cloth:()=>scene.clothNow()},o)},halt(on){halted=on},at(t){since=0;clock=t}}

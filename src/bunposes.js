@@ -26,6 +26,8 @@ export function openBunny(cat){
     // How he holds his ears and head is part of the pose. His mouth comes on top.
     feel(mood){const now={open:Math.max(gape**2,mood.open??0),tongue:Math.max(.35*gape**3,mood.tongue??0)};if(cat.mouth)speak(out,cat.mouth,now);this.agape=now.open>.02||now.tongue>.02},
     leave(clip,t){left={clip,frame:Math.round(60*t),out:out.slice(),shapes:[...this.folds,this.rise]}},
+    // Which stretch of a clip goes round, for a file that has to loop. A held pose is given time to settle first.
+    span(clip){const {plan,again}=does[clip],round=(plan?.duration??again)/60;return round?{from:round,seconds:round}:{from:2.5,seconds:4}},
     // t seconds into a clip, on a clock that never stops for his breath.
     pose(clip,t,bones,{now=t,mood:felt={},alone=false}={}){
       if(made!==bones){body=rabbitBody(bones,mood);made=bones;left=null}

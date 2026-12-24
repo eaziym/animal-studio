@@ -58,6 +58,8 @@ export async function openPoses(folder,cat){
       if(cat.mouth)speak(out,cat.mouth,now);this.agape=now.open>.02||now.tongue>.02||now.snarl>.02||Math.max(...now.claws)>.02
       this.nape=bowed()
     },
+    // Which stretch of a clip goes round, for a file that has to loop. even: its end is its start.
+    span(clip){const {frames,rate,wrap}=clips[clip];return {seconds:(wrap?frames:2*(frames-1))/rate,even:true}},
     // t seconds into a clip. bones holds the page cat's own skeleton.
     pose(clip,t,bones){
       const c=clips[clip],n=c.frames,raw=t*c.rate,last=n-1,q=c.wrap?raw%n:last-Math.abs(last-raw%(2*last)),i=Math.min(Math.floor(q),n-1),j=c.wrap?(i+1)%n:Math.min(i+1,last),w=q-i,A=c.size*i,B=c.size*j
